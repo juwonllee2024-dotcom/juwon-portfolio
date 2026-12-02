@@ -1,0 +1,74 @@
+{
+  "steps": [
+    {
+      "title": "캐릭터 시트 만들기",
+      "instruction": "Grok 채팅을 열고 세 인물의 기준 이미지를 먼저 만드세요.",
+      "prompt": "성인 과일 캐릭터 세 명의 캐릭터 시트 한 장을 만들어 줘. 딸기 아내는 아이보리 트렌치코트, 바나나 남편은 남색 정장과 버건디 넥타이, 복숭아는 진초록 원피스야. 인물마다 정면, 옆모습, 뒷모습을 보여 줘. 중립 배경에 영화 같은 3D 애니메이션 스타일로 그려 줘."
+    },
+    {
+      "title": "첫 장면 그리기",
+      "instruction": "같은 채팅에 완성된 시트를 첨부하세요.",
+      "prompt": "첨부한 시트의 얼굴과 옷을 유지해 줘. 딸기가 현관문을 열었을 때 거실에서 남편과 복숭아가 입을 맞추고 있어. 딸기 손에는 열쇠가 있어. 세 사람 얼굴이 다 보이게 세로 이미지 한 장으로 만들어 줘."
+    },
+    {
+      "title": "여섯 장면의 시작 이미지 만들기",
+      "instruction": "첫 이미지를 확인한 뒤 같은 대화에 다음 요청을 넣으세요.",
+      "prompt": "첫 이미지를 1번으로 쓰고, 아래 이야기대로 2~6번 시작 이미지도 각각 한 장씩 만들어 줘. 같은 비 오는 밤, 같은 아파트, 같은 얼굴과 의상이야. 한 장에 여러 컷을 합치지 말고, 각각 9:16 이미지로 만들어 줘.\n\n1. 딸기가 현관문을 열자 거실에서 남편과 복숭아가 입을 맞춘다. 딸기가 떨어뜨린 열쇠 소리에 두 사람이 돌아본다.\n2. 딸기가 왼손의 반지와 결혼사진을 내보인다. “우리 결혼했잖아!”\n3. 바나나가 “오해야.”라고 말한다. 복숭아는 결혼사진을 보고 그의 팔을 놓는다.\n4. 복숭아가 바나나와 찍은 데이트 사진 세 장을 탁자에 놓고 묻는다. “이혼했다며?”\n5. 딸기가 반지를 액자 위에 놓고 말한다. “이제 진짜 혼자네.” 문을 열고 나간다.\n6. 복숭아도 나간다. 바나나는 열쇠와 반지를 내려다본다. 문이 닫히는 소리에 암전."
+    },
+    {
+      "title": "영상 여섯 편 한 번에 요청하기",
+      "instruction": "같은 채팅에서 이미지 순서를 확인한 뒤 보내세요.",
+      "prompt": "방금 만든 1~6번 이미지를 각각 첫 프레임으로 사용해 9:16 세로 영상 여섯 편을 한 번에 만들어 줘. 한 편당 10초야. 앞에서 정한 장면 순서와 한국어 대사를 지키고, 열쇠와 반지 소리, 빗소리를 살려 줘. 자막이나 배경 음악은 넣지 마."
+    },
+    {
+      "title": "한 편으로 합치기",
+      "instruction": "생성된 영상 카드를 확인한 뒤 마지막 문장을 보내세요.",
+      "prompt": "이 여섯 편을 순서대로 하나의 영상으로 합쳐 줘."
+    }
+  ],
+  "common": "Animate from this exact first frame. Preserve the established adult characters' faces, proportions, fruit shapes, outfits and colors, plus the same rainy Seoul apartment and lighting. No redesign, no face morphing, no new characters, no added captions, text, overlays, voice-over or music. Natural foley and steady light rain; only the indicated character speaks each line in Korean. Keep the fixed prop identities and positions. Keep the shot readable on mobile.",
+  "scenes": [
+    {
+      "number": "01",
+      "time": "00:00–00:10",
+      "title": "목격",
+      "instruction": "딸기가 현관문을 열자 거실에서 남편과 복숭아가 입을 맞춘다. 딸기가 떨어뜨린 열쇠 소리에 두 사람이 돌아본다.",
+      "prompt": "The strawberry wife holds the half-open door and freezes. The banana husband and peach woman are already sharing a brief kiss within the first two seconds. The strawberry's grip on the key ring loosens. The keys drop and strike the floor. The pair immediately break apart and look toward the doorway. Hold briefly on the wife's reaction. Keep rain and the key impact. No dialogue."
+    },
+    {
+      "number": "02",
+      "time": "00:10–00:20",
+      "title": "결혼반지",
+      "instruction": "딸기가 왼손의 반지와 결혼사진을 내보인다. “우리 결혼했잖아!”",
+      "prompt": "The strawberry raises her left ring hand slightly and tilts the wooden wedding frame she is holding toward the banana husband. The wedding photo visibly shows only the strawberry bride and banana groom. She says, “우리 결혼했잖아!” He remains silent, avoiding her gaze. The peach watches from beside the sofa. Keep the same three faces and the same floor keys."
+    },
+    {
+      "number": "03",
+      "time": "00:20–00:30",
+      "title": "변명",
+      "instruction": "바나나가 “오해야.”라고 말한다. 복숭아는 결혼사진을 보고 그의 팔을 놓는다.",
+      "prompt": "The banana withdraws his arm from the peach and mutters, “오해야.” The peach looks at the strawberry-and-banana wedding portrait, releases his arm, and takes one small step back. Hold on her realization. The strawberry keeps the frame steady, and the printed couple stays visually fixed. No additional dialogue."
+    },
+    {
+      "number": "04",
+      "time": "00:30–00:40",
+      "title": "데이트 사진",
+      "instruction": "복숭아가 바나나와 찍은 데이트 사진 세 장을 탁자에 놓고 묻는다. “이혼했다며?”",
+      "prompt": "The peach spreads the same three white-bordered date photos face up on the table. Each of the three prints clearly shows the peach and banana together in different places. The separate framed wedding portrait still shows the strawberry and banana only. The peach locks eyes with the banana and says, “이혼했다며?” The banana lowers his gaze. The strawberry stays silent. No additional or moving photos."
+    },
+    {
+      "number": "05",
+      "time": "00:40–00:50",
+      "title": "이별",
+      "instruction": "딸기가 반지를 액자 위에 놓고 말한다. “이제 진짜 혼자네.” 문을 열고 나간다.",
+      "prompt": "Begin with the brass-gold wedding ring between the strawberry's fingers. She lowers the ring onto the glass of the wedding photo lying flat and says to the banana, “이제 진짜 혼자네.” She rises, walks through the walnut entry door and leaves it ajar. She does not turn back. Hold the ring and frame unchanged on the table. Keep the dropped keys near the door."
+    },
+    {
+      "number": "06",
+      "time": "00:50–01:00",
+      "title": "닫히는 문",
+      "instruction": "복숭아도 나간다. 바나나는 열쇠와 반지를 내려다본다. 문이 닫히는 소리에 암전.",
+      "prompt": "The peach's dark green dress slips out through the open door. Alone in the room, the banana's eyes drop first to the keys and then to the ring on the wedding photo. He sinks to his knees. The walnut door swings shut in the final two seconds. Cut to black on the latch click. No dialogue. Do not reintroduce the women in the room or alter the wedding photo."
+    }
+  ]
+}
