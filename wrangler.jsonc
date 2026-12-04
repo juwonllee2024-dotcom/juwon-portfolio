@@ -1,0 +1,6 @@
+{
+  "name": "jupt-prompts",
+  "pages_build_output_dir": "./member-dist",
+  "compatibility_date": "2026-11-30",
+  "d1_databases": [{"binding": "DB", "database_name": "jupt-members", "database_id": "b0c408e4-4b37-4aba-855e-102a279b3c30"}]
+}
