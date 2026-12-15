@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Playground</title>
+<style>
+:root{color-scheme:light;--ink:#192a3b;--muted:#607086;--line:#e1e7ef;--accent:#176849;--bg:#f6f8fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}main{max-width:1260px;margin:auto;padding:32px 24px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:25px}h1{font-size:30px;letter-spacing:-1.2px;margin:0}p{margin:5px 0;color:var(--muted)}.tag{font-size:12px;letter-spacing:.04em;color:var(--accent);font-weight:700}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}button,select,input{font:inherit}button,select{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 13px;cursor:pointer}button:hover:not(:disabled){border-color:#91a3b6}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #46a383;outline-offset:2px}.spacer{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 3px 12px #20304a08}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:650}.bar small{font-weight:400;color:var(--muted)}.editor{display:flex;height:400px;min-height:240px}.gutter{margin:0;flex:0 0 46px;padding:16px 10px 16px 3px;text-align:right;background:#f3f6fa;color:#8290a2;overflow:hidden;user-select:none;font:14px/24px ui-monospace,SFMono-Regular,Consolas,monospace}textarea{resize:none;flex:1;min-width:0;width:100%;border:0;padding:16px 13px;outline:none!important;white-space:pre;overflow:auto;font:14px/24px ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;color:#163957;background:white}.terminal{background:#142033;color:#e5edf8;min-height:400px;display:flex;flex-direction:column}.terminal pre{margin:0;padding:16px;flex:1;height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/24px ui-monospace,SFMono-Regular,Consolas,monospace}.inputrow{display:flex;align-items:center;gap:9px;padding:12px;border-top:1px solid #354154}.inputrow[hidden]{display:none}.inputrow input{flex:1;min-width:0;background:#22324a;color:#fff;border:1px solid #607289;border-radius:8px;padding:9px}.inputrow button{color:#fff;background:#176849;border-color:#176849}.hint{margin-top:18px;background:white;border:1px solid var(--line);border-radius:12px;padding:16px 18px}.hint h2{font-size:16px;margin:0 0 4px}.hint code{background:#edf2f6;padding:2px 5px;border-radius:4px}.hint p{margin:6px 0}.foot{font-size:12px;margin-top:16px}#status{color:var(--muted);font-size:12px}#status[data-state=error]{color:#ad3636}#status[data-state=success]{color:#176849}@media(max-width:760px){main{padding:20px 12px}.grid{grid-template-columns:1fr}.editor{height:300px}.terminal{min-height:240px}.terminal pre{height:210px}.spacer{display:none}h1{font-size:25px}}
+</style></head><body><main>
+<header><div><div class="tag">PYTHON / PRACTICE SPACE</div><h1>Python Playground</h1><p>직접 코드를 작성하고, 실행하고, 결과를 확인해 보세요.</p></div><span id="status" role="status" aria-live="polite">준비 완료 · Ready</span></header>
+<div class="toolbar"><button id="run" class="primary">▶ Run</button><button id="stop" disabled>■ Stop</button><button id="clear">출력 지우기</button><button id="download">.py 저장</button><div class="spacer"></div><label for="lesson">예제</label><select id="lesson"><option value="hello">01 · print()</option><option value="input">02 · input()</option><option value="int">03 · int() + 계산</option><option value="if">04 · if / else</option><option value="range">05 · for i in range()</option><option value="while">06 · while / break</option><option value="calculator">07 · 계산기 도전</option><option value="blank">빈 화면</option></select><button id="load">예제 열기</button></div>
+<div class="grid"><section class="panel"><div class="bar"><span>main.py</span><small>Ctrl / ⌘ + Enter 실행</small></div><div class="editor"><pre class="gutter" id="lines" aria-hidden="true">1</pre><textarea id="code" aria-label="Python 코드 편집기" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></section>
+<section class="panel"><div class="bar"><span>Console</span><small>입력 &amp; 출력</small></div><div class="terminal"><pre id="output" role="log" aria-live="polite">Run 버튼을 눌러 시작하세요.</pre><form id="inputform" class="inputrow" hidden><span aria-hidden="true">›</span><input id="answer" aria-label="Python input 값" placeholder="값을 입력하세요" autocomplete="off"><button type="submit">Enter</button></form></div></section></div>
+<section class="hint"><h2 id="hinttitle">01 · print()</h2><p id="hinttext">print()는 결과를 화면에 보여 줍니다. 문자열은 따옴표로 감싸세요.</p><p><strong>오늘의 목표:</strong> 두 숫자를 입력받아 +, -, *, / 연산을 선택하고 반복할 수 있는 계산기를 직접 만들어 보세요.</p></section>
+<p class="foot">브라우저에서 실행하는 Skulpt 1.2.0 (Python 3 모드). 기본 문법 연습용이며 CPython의 모든 패키지와 기능을 지원하지 않습니다. 처음 실행할 때 인터넷이 필요합니다. 코드는 이 브라우저에 저장됩니다.</p>
+</main>
+<script id="worker-source" type="text/plain">
+let pending = null, initialized = false;
+self.onmessage = async ({data}) => {
+  if(data.type === 'input') { if(pending){const resolve=pending;pending=null;resolve(data.value);} return; }
+  if(data.type !== 'run')return;
+  try{
+    if(!initialized){
+      importScripts('https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js','https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js');
+      initialized=true;
+    }
+    Sk.configure({
+      __future__:Sk.python3,
+      output:text=>self.postMessage({type:'output',text:String(text)}),
+      read:path=>{const files=Sk.builtinFiles&&Sk.builtinFiles.files;if(!files||files[path]===undefined)throw new Error('File not found: '+path);return files[path];},
+      inputfunTakesPrompt:true,
+      inputfun:prompt=>new Promise(resolve=>{pending=resolve;self.postMessage({type:'input',prompt:String(prompt||'')});})
+    });
+    self.postMessage({type:'running'});
+    await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,data.code,true));
+    self.postMessage({type:'done'});
+  }catch(error){self.postMessage({type:'error',text:String(error)});}
+};
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const code=$('code'),output=$('output'),form=$('inputform'),answer=$('answer'),status=$('status');
+const lessons={
+hello:['01 · print()','print()는 결과를 화면에 보여 줍니다. 문자열은 따옴표로 감싸세요.','print("Hello, Python!")\n'],
+input:['02 · input()','Run을 누르면 콘솔에 질문이 나타납니다. 답을 입력한 뒤 Enter를 누르세요.','name = input("What is your name? ")\nprint("Hello", name)\n'],
+int:['03 · int() + 계산','input()은 문자열을 반환합니다. int()는 정수로 바꿉니다. + 대신 -, *, /를 실험해 보세요.','a = int(input("First number: "))\nb = int(input("Second number: "))\nprint("Result:", a + b)\n'],
+if:['04 · if / else','조건이 참일 때 if 안의 코드가 실행됩니다. ==는 같은지 비교합니다. 들여쓰기 4칸을 지키세요.','number = int(input("Number: "))\nif number > 0:\n    print("Positive")\nelse:\n    print("Zero or negative")\n'],
+range:['05 · for i in range()','range(5)는 0부터 4까지입니다. 반복 횟수를 입력받아 바꿔 보세요.','n = int(input("How many times? "))\nfor i in range(n):\n    print(i)\n'],
+while:['06 · while / break','while True는 계속 반복합니다. break가 실행되면 반복이 끝납니다.','while True:\n    word = input("Type stop to quit: ")\n    if word == "stop":\n        break\n    print(word)\n'],
+calculator:['07 · 계산기 도전','숫자 2개와 연산자 1개를 입력받으세요. if / elif / else로 연산을 선택하고, 나눗셈에서 0을 확인하세요. 마지막에는 반복 기능을 추가하세요.','# Build your own calculator\n# 1. Ask for two numbers\n# 2. Ask for an operator\n# 3. Use if / elif / else\n# 4. Print the result\n# 5. Add a loop\n\n'],
+blank:['자유 연습','배운 내용을 직접 작성해 보세요.','']
+};
+let worker=null,timer=null,waiting=false;
+function setStatus(text,state=''){status.textContent=text;status.dataset.state=state;}
+function sync(){const n=code.value.split('\n').length;$('lines').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('lines').scrollTop=code.scrollTop;}
+function save(){try{localStorage.setItem('python-playground-v1',code.value);localStorage.setItem('python-playground-lesson-v1',$('lesson').value);}catch{}sync();}
+function append(text){if(output.textContent.length+text.length>60000){stop('출력이 너무 많아 실행을 중지했습니다.','error');return false;}output.textContent+=text;output.scrollTop=output.scrollHeight;return true;}
+function setHint(key){$('hinttitle').textContent=lessons[key][0];$('hinttext').textContent=lessons[key][1];}
+function stop(message,state=''){clearTimeout(timer);if(worker){worker.terminate();worker=null;}waiting=false;form.hidden=true;$('run').disabled=false;$('stop').disabled=true;setStatus(message,state);}
+function deadline(ms){clearTimeout(timer);timer=setTimeout(()=>{append('\n[시간 제한: 실행을 중지합니다.]\n');stop('시간 제한 · 다시 실행하세요','error');},ms);}
+function friendly(text){if(text.includes('ValueError'))return '숫자 입력에 문자가 들어갔는지 확인하세요. int()는 정수 형태만 바꿀 수 있습니다.';if(text.includes('SyntaxError'))return '괄호, 따옴표, 콜론(:)을 확인하세요.';if(text.includes('IndentationError'))return 'if, for, while 아래를 4칸 들여쓰기 하세요.';if(text.includes('NameError'))return '변수 이름의 오타 또는 변수를 먼저 정의했는지 확인하세요.';if(text.includes('ZeroDivisionError'))return '0으로 나눌 수 없습니다.';if(/importScripts|fetch|network/i.test(text))return '인터넷 연결을 확인하고 다시 Run을 누르세요.';return '오류 메시지를 읽고 코드를 수정한 후 다시 실행하세요.';}
+function run(){
+  if(worker)return;save();output.textContent='';waiting=false;form.hidden=true;$('run').disabled=true;$('stop').disabled=false;setStatus('Python 엔진 불러오는 중…');
+  try{const url=URL.createObjectURL(new Blob([$ ('worker-source').textContent],{type:'text/javascript'}));try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}const current=worker;
+  current.onmessage=({data:m})=>{if(worker!==current)return;
+    if(m.type==='running'){setStatus('실행 중…');deadline(15000);}
+    if(m.type==='output')append(m.text);
+    if(m.type==='input'){clearTimeout(timer);if(!append(m.prompt))return;waiting=true;form.hidden=false;answer.value='';answer.focus();setStatus('입력 대기 · 값을 입력하고 Enter');}
+    if(m.type==='done'){stop('실행 완료','success');if(!output.textContent)append('(출력이 없습니다)');}
+    if(m.type==='error'){append('\n'+m.text+'\n\n도움말: '+friendly(m.text)+'\n');stop('오류 · 코드를 확인하세요','error');}
+  };
+  current.onerror=e=>{append('\nPython 엔진을 실행하지 못했습니다. 인터넷 연결과 브라우저를 확인하세요.\n'+e.message+'\n');stop('엔진 오류','error');};
+  deadline(45000);current.postMessage({type:'run',code:code.value});
+  }catch(e){append(String(e));stop('엔진 오류','error');}
+}
+form.addEventListener('submit',e=>{e.preventDefault();if(!worker||!waiting)return;const value=answer.value;if(!append(value+'\n'))return;waiting=false;form.hidden=true;setStatus('실행 중…');deadline(15000);worker.postMessage({type:'input',value});});
+$('run').onclick=run;$('stop').onclick=()=>{append('\n[실행 중지]\n');stop('중지됨');};$('clear').onclick=()=>{output.textContent='';};
+$('load').onclick=()=>{if(worker)return;const key=$('lesson').value;if(code.value.trim()&&code.value!==lessons[key][2]&&!confirm('현재 코드를 선택한 예제로 바꿀까요?'))return;code.value=lessons[key][2];setHint(key);save();code.focus();};
+$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([code.value],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='main.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+code.addEventListener('input',save);code.addEventListener('scroll',()=>{$('lines').scrollTop=code.scrollTop;});
+code.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();code.setRangeText('    ',code.selectionStart,code.selectionEnd,'end');save();}else if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){const before=code.value.slice(0,code.selectionStart).split('\n').pop();const indent=(before.match(/^ */)||[''])[0]+(before.trimEnd().endsWith(':')?'    ':'');e.preventDefault();code.setRangeText('\n'+indent,code.selectionStart,code.selectionEnd,'end');save();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run();}});
+try{const stored=localStorage.getItem('python-playground-v1'),key=localStorage.getItem('python-playground-lesson-v1');if(key&&lessons[key])$('lesson').value=key;code.value=stored===null?lessons.hello[2]:stored;}catch{code.value=lessons.hello[2];}
+setHint($('lesson').value);sync();
+</script></body></html>
